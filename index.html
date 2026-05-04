@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Library</title>
+
+    <style>
+        body { 
+            font-family: 'Times New Roman', Times, serif; 
+            background-color: #800020; 
+            margin: 0; 
+            padding: 40px 20px; 
+        }
+
+        h1 { 
+            color: #ffffff; 
+            text-align: center; 
+        }
+
+        .deskripsi-sistem { 
+            text-align: center; 
+            color: #ffffff; 
+            margin-bottom: 30px; 
+        }
+
+        .wadah-pencarian { 
+            max-width: 1000px; 
+            margin: auto; 
+            display: flex; 
+        }
+
+        .input-pencarian { 
+            flex: 1; 
+            padding: 10px; 
+        }
+
+        .wadah-tabel { 
+            max-width: 1000px; 
+            margin: 20px auto; 
+        }
+
+        table { 
+            width: 100%; 
+            background: white; 
+            border-collapse: collapse; 
+        }
+
+        th, td { 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+        }
+
+        .wadah-tombol { 
+            text-align: center; 
+        }
+
+        .tombol-utama { 
+            background: #e94560; 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Aether Library</h1>
+<p class="deskripsi-sistem">Ruang Tanpa Batas Untuk Menjelajahi Dunia Literasi Dan Imajinasi.</p>
+
+<div class="wadah-pencarian">
+    <input type="text" id="inputPencarian" class="input-pencarian" placeholder="Cari buku...">
+</div>
+
+<div class="wadah-tabel">
+<table id="tabelKatalog">
+<tr>
+    <th>No</th>
+    <th>Cover</th>
+    <th>Judul</th>
+    <th>Penulis</th>
+    <th>Tahun</th>
+    <th>Kategori</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td><img src="https://cdn.gramedia.com/uploads/items/9786020324784_Hujan-Cover-Baru-2018.jpg" width="80"></td>
+<td>Hujan</td>
+<td>Tere Liye</td>
+<td>2016</td>
+<td>Fantasi</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><img src="https://cdn.gramedia.com/uploads/items/Home_Sweet_Loan_cov.jpg" width="80"></td>
+<td>Home Sweet Loan</td>
+<td>Almira Bastari</td>
+<td>2022</td>
+<td>Fiksi</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><img src="https://down-id.img.susercontent.com/file/id-11134201-81ztk-mf3g582fsufcf4" width="80"></td>
+<td>Senja Di Mata Bintang</td>
+<td>Dhea Candra</td>
+<td>2018</td>
+<td>Fiksi</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><img src="https://cdn.gramedia.com/uploads/items/CD-SDLA.jpg" width="80"></td>
+<td>Sangkakala di Langit Andalusia</td>
+<td>Hanum Salsabiela Rais</td>
+<td>2022</td>
+<td>Fiksi Sejarah</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td><img src="https://down-id.img.susercontent.com/file/f54c68cde16ed5572ff8cb52999db4d7" width="80"></td>
+<td>Romansa Di Bawah Langit</td>
+<td>Ervina Dyah P</td>
+<td>2020</td>
+<td>Romansa</td>
+</tr>
+
+</table>
+</div>
+
+<div class="wadah-tombol">
+<button class="tombol-utama" onclick="tambahBuku()">+ Tambah Koleksi Baru</button>
+</div>
+
+<script>
+const input = document.getElementById("inputPencarian");
+const tabel = document.getElementById("tabelKatalog");
+
+input.addEventListener("keyup", function () {
+    const keyword = input.value.toLowerCase();
+    const rows = tabel.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let cocok = false;
+        const cells = rows[i].getElementsByTagName("td");
+
+        for (let j = 0; j < cells.length; j++) {
+            if (cells[j].innerText.toLowerCase().includes(keyword)) {
+                cocok = true;
+            }
+        }
+
+        rows[i].style.display = cocok ? "" : "none";
+    }
+});
+
+function tambahBuku() {
+    const judul = prompt("Judul:");
+    const penulis = prompt("Penulis:");
+    const tahun = prompt("Tahun:");
+    const kategori = prompt("Kategori:");
+    const cover = prompt("Link cover:");
+
+    if (!judul || !penulis) {
+        alert("Data wajib diisi!");
+        return;
+    }
+
+    const row = tabel.insertRow();
+    const no = tabel.rows.length - 1;
+
+    row.innerHTML = `
+        <td>${no}</td>
+        <td><img src="${cover}" width="80"></td>
+        <td>${judul}</td>
+        <td>${penulis}</td>
+        <td>${tahun}</td>
+        <td>${kategori}</td>
+    `;
+}
+</script>
+
+</body>
+</html>
